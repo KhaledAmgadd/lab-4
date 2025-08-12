@@ -40,7 +40,15 @@ INSTALLED_APPS = [
     'myapp',
     'rest_framework',
     'book',
+    'rest_framework_simplejwt',
+    'notes',
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    )
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
