@@ -1,8 +1,7 @@
 from django.contrib import admin
-from django.urls import path
-from myapp import views  # <-- import views from your app
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('profile/', views.profile, name='profile'),  # <-- add this line
+    path('', include('myapp.urls')), 
 ]

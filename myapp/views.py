@@ -1,9 +1,12 @@
 from django.shortcuts import render
+from .forms import StudentForm
 
-def profile(request):
-    context = {
-        'name': 'Khaled Amgad',
-        'bio': 'I am a Computer Science student passionate about AI, machine learning, and web development.',
-        'skills': ['Python', 'Django', 'HTML', 'CSS', 'JavaScript'],
-    }
-    return render(request, 'profile.html', context)
+def register_student(request):
+    student = None
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            student = form.save()
+    else:
+        form = StudentForm()
+    return render(request, 'register_student.html', {'form': form, 'student': student})
